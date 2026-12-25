@@ -2,6 +2,9 @@
 
 这里收录我为本机 Codex 整理的两个个人 skill，适合在日常软件测试和浏览器、桌面交互任务中按需使用。
 
+> [!IMPORTANT]
+> 本仓库保存的是面向 **Codex** 的版本拷贝，并非其他 AI 工具的即用移植版。不同工具对内置浏览器、桌面控制、工具调用和交互记录的设计可能不同。用于其他工具前，请先用[跨工具适配提示词](ADAPT_FOR_OTHER_TOOLS.md)检查并修改全部工具相关描述，不要直接照搬。
+
 ## 包含的 skill
 
 | Skill | 用途 |
@@ -11,7 +14,13 @@
 
 `product-testing` 中可协作使用 `cua-efficient-ops`；需要界面取证时，建议两个 skill 一起安装。
 
-## 安装
+## 在其他 AI 工具中使用
+
+两个 skill 都带有 Codex 环境假设：`cua-efficient-ops` 按名称选择 Playwright、Codex 的应用内浏览器（IAB）和桌面 CUA；`product-testing` 通过 `$cua-efficient-ops` 与它协作；`agents/openai.yaml` 也是 Codex 的界面元数据。其他工具即使同样提供“内置浏览器”或“桌面操作”，工具名称、控制方式、等待与取证机制、权限边界和调用语法也可能不同。
+
+适配时先建立单独的副本，保留本仓库的 Codex 原版。将 [ADAPT_FOR_OTHER_TOOLS.md](ADAPT_FOR_OTHER_TOOLS.md) 中的完整提示词连同样本仓库交给当前工具里的 AI，让它先识别当前工具的真实能力，再检查每个 skill 的全部文件。仅替换工具名通常不够：用途相同的操作要按当前工具重新描述；没有等价能力的功能必须明确标出，不能改成不等价的操作来冒充验证。
+
+## 在 Codex 中安装
 
 将需要的 skill 目录复制到 Codex 的个人 skills 目录：
 
@@ -41,3 +50,5 @@ skills/
 ```
 
 每个 skill 的核心说明位于各自的 `SKILL.md`，`agents/openai.yaml` 保存展示名称和默认提示。
+
+根目录的 `ADAPT_FOR_OTHER_TOOLS.md` 不参与加载，只提供跨工具适配提示词。
