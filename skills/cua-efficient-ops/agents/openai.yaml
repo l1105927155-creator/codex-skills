@@ -1,0 +1,4 @@
+interface:
+  display_name: "Efficient UI Operations — Playwright, IAB & CUA"
+  short_description: "Test UI gestures and feedback with the right browser or desktop tool"
+  default_prompt: "Use $cua-efficient-ops to complete the UI task efficiently while preserving the interactions and feedback under test."
