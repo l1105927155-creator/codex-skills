@@ -1,12 +1,12 @@
 # Codex Skills
 
-面向 Codex 的两个个人 skill。其他 AI 工具需要先适配再安装。
+应用于 Codex 的个人skill。请参考本文完成安装和必要的本地适配。
 
 ## 安装
 
 ### Codex
 
-将需要的一个或两个 skill 目录放入 Codex 的个人 skills 目录：
+将需要的 skill 目录放入 Codex 的个人 skills 目录：
 
 - Windows：`%USERPROFILE%\.codex\skills\`
 - macOS / Linux：`~/.codex/skills/`
